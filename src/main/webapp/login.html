@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <div>
+        <h1>Login</h1>
+        
+        <div id="error-message"></div>
+        
+        <form method="POST" action="login">
+            <div>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div>
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit">Login</button>
+        </form>
+    </div>
+    
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const error = urlParams.get('error');
+        const errorDiv = document.getElementById('error-message');
+        
+        if (error === 'invalid') {
+            errorDiv.innerHTML = '<p>Invalid username or password</p>';
+        } else if (error === 'empty') {
+            errorDiv.innerHTML = '<p>Please fill in all fields</p>';
+        } else if (error === 'db') {
+            errorDiv.innerHTML = '<p>Database connection error</p>';
+        }
+    </script>
+</body>
+</html>
